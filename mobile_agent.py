@@ -233,8 +233,6 @@ def _ensure_page(
     elements = find_elements(root)
     """print(elements)"""
     if entry_click_el_key and need_both_keys:
-        print(entry_click_el_key)
-        print(need_both_keys)
         entry_el = elements.get(entry_click_el_key)
         has_need = all(elements.get(k) for k in need_both_keys)
         if not has_need and entry_el:
@@ -444,7 +442,7 @@ def _search(
     search_button: Optional[Dict[str, Any]] = None,
 ) -> dict:
     def _log(msg: str) -> None:
-        print(f"[search] {msg}", flush=True)
+        """print(f"[search] {msg}", flush=True)"""
     _log(f"开始 keyword={keyword!r} input_resource_id={input_resource_id!r} search_button_text={search_button_text!r} clear={clear} search_input={bool(search_input)} search_button={bool(search_button)}")
     # 若 ensure_search_page 返回了 search_input，优先用其定位输入框。用户反馈 send_keys 可行，故优先点击+send_keys。
     effective_input_rid = input_resource_id or (search_input and search_input.get("resource_id"))
