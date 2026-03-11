@@ -534,11 +534,8 @@ def _search(
                 submitted = True
                 _log("description 点击成功")
     if keyword and not submitted:
-        _log("步骤5 回退：键盘回车提交（部分应用无效）...")
         u.press(key="enter")
         out = u.last_result
-        _log(f"回车完成 last_result.ok={out.get('ok')}")
-    _log("search 结束")
     return {"ok": True, "result": None}
 
 

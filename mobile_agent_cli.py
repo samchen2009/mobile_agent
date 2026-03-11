@@ -371,7 +371,11 @@ def main() -> int:
         if out.get("ok"):
             r = out.get("result")
             if r is not None:
-                print(json.dumps(r, ensure_ascii=False, indent=2))
+                # dump 命令且未指定 --output 时只输出干净 XML，不输出 result 包装
+                if args.command == "dump" and isinstance(r, dict) and "xml" in r and not getattr(args, "output", None):
+                    print(r["xml"])
+                else:
+                    print(json.dumps(r, ensure_ascii=False, indent=2))
             else:
                 print("ok")
         else:
